@@ -1,0 +1,175 @@
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #00204a;
+      font-family: 'Open Sans', sans-serif;
+      padding: 30px 16px;
+    }
+
+    .card {
+      display: flex;
+      width: 800px;
+      min-height: 500px;
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+
+    /* ── LEFT PANEL ── */
+    .left {
+      position: relative;
+      width: 38%;
+      background: linear-gradient(145deg, #003370 0%, #00204a 50%, #001530 100%);
+      overflow: hidden;
+      padding: 50px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      z-index: 0;
+      flex-shrink: 0;
+    }
+
+    .left-content { 
+      position: relative; 
+      z-index: 2; 
+      padding-top: 60px;
+    }
+
+    .left h1 {
+      font-size: 1.85rem; font-weight: 800;
+      color: #fff; letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .left .subtitle {
+      font-size: 0.62rem; font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 2.5px; text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+    .left p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 2; 
+      max-width: 210px;
+    }
+
+    /* Decorative Shapes */
+    .left::before {
+      content: ''; position: absolute; width: 280px; height: 280px;
+      background: radial-gradient(circle, #00204a 0%, #001530 60%, #000e1f 100%);
+      border-radius: 50%; bottom: -70px; right: -70px;
+      box-shadow: inset -8px -8px 20px rgba(0,0,0,0.3), inset 6px 6px 14px rgba(255,255,255,0.06);
+    }
+    .left::after {
+      content: ''; position: absolute; width: 130px; height: 130px;
+      background: rgba(255,255,255,0.06); border-radius: 50%;
+      top: 24px; left: -44px;
+    }
+    .corner-shape {
+      position: absolute; width: 170px; height: 170px;
+      background: rgba(255,255,255,0.05); border-radius: 50%;
+      bottom: 110px; left: -55px;
+    }
+    .wave {
+      position: absolute; top: 0; right: -1px;
+      width: 80px; height: 100%; overflow: hidden; z-index: 1;
+    }
+    .wave svg { height: 100%; width: 100%; }
+
+    /* ── RIGHT PANEL ── */
+    .right {
+      width: 62%;
+      padding: 36px 44px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow-y: auto;
+    }
+
+    /* Back Home Link */
+    .back-home {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #00204a;
+      text-decoration: none;
+      margin-bottom: 15px;
+      transition: transform 0.2s;
+    }
+    .back-home:hover { transform: translateX(-5px); }
+
+    .right h2 { font-size: 1.7rem; font-weight: 700; color: #0a1628; margin-bottom: 4px; }
+    .right .desc { font-size: 0.67rem; color: #aaa; margin-bottom: 22px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 16px; }
+    .full-width { grid-column: 1 / -1; }
+
+    .input-group { position: relative; display: flex; flex-direction: column; gap: 5px; }
+    .input-group label { font-size: 0.67rem; font-weight: 600; color: #444; letter-spacing: 0.3px; }
+
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap .icon { position: absolute; left: 12px; display: flex; align-items: center; }
+    .input-wrap .icon svg { width: 16px; height: 16px; fill: #bbb; }
+
+    .input-wrap input, .input-wrap select {
+      width: 100%; padding: 11px 12px 11px 38px;
+      border: 1.5px solid #e8ecf4; border-radius: 9px;
+      background: #f7f9fd; font-size: 0.76rem;
+      font-family: 'Open Sans', sans-serif; color: #333; outline: none;
+      transition: all 0.2s; appearance: none;
+    }
+    .input-wrap input:focus, .input-wrap select:focus {
+      border-color: #00204a; box-shadow: 0 0 0 3px rgba(0,32,74,0.08); background: #fff;
+    }
+
+    .show-btn {
+      position: absolute; right: 12px; display: flex; align-items: center;
+      cursor: pointer; z-index: 10;
+    }
+
+    .select-arrow { position: absolute; right: 12px; pointer-events: none; color: #aaa; display: flex; }
+    .select-arrow svg { width: 14px; height: 14px; fill: #aaa; }
+
+    .dynamic-fields {
+      grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 13px 16px;
+      overflow: hidden; max-height: 0; opacity: 0; transition: all 0.4s ease;
+    }
+    .dynamic-fields.show { max-height: 350px; opacity: 1; margin-top: 5px; }
+
+    .section-label {
+      grid-column: 1 / -1; font-size: 0.65rem; font-weight: 700; color: #00204a;
+      text-transform: uppercase; letter-spacing: 1px; padding-bottom: 4px;
+      border-bottom: 1.5px solid #e8ecf4; margin-top: 5px;
+    }
+
+    .btn-signup {
+      width: 100%; padding: 13px; margin-top: 18px;
+      background: #00204a; color: #fff; border: none;
+      border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-signup:hover { background: #001530; }
+
+    .already-account { margin-top: 15px; text-align: center; font-size: 0.72rem; color: #888; }
+    .already-account a { color: #00204a; font-weight: 700; text-decoration: none; margin-left: 4px; }
+
+    .error-message {
+      display: none;
+      font-size: 0.65rem;
+      color: #d32f2f;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+
+    .left, .wave { pointer-events: none; }
+    .right { position: relative; z-index: 100; pointer-events: all; }
+    

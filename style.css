@@ -1,0 +1,804 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Open Sans', sans-serif;
+}
+
+body {
+   background: #e9eef5; 
+    height: 2000px; 
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* TOP BAR - Compact height */
+
+
+.top-bar {
+    background: #00204a; /* Blue theme color */
+    color: #ffffff;
+    
+    /* 1. Margin ko 0 kar dein */
+    margin-top: 0; 
+    
+    /* 2. Padding-top ko barha dein (Jitni ooper space chahiye) */
+    padding-top: 10px; 
+    
+    /* 3. Neeche ki padding jaisi pehle thi */
+    padding-bottom: 10px; 
+}
+
+.top-left {
+    display: flex;
+    align-items: center;
+}
+
+/* Social Icons ke beech barabar space */
+.social-icons a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-right: 25px; /* f, in, g+ ke beech space */
+}
+
+.social-icons a:last-child {
+    margin-right: 0;
+}
+
+.v-divider {
+    margin: 0 15px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.email {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* Login & Sign Up spacing */
+.top-right .auth-btn {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-left: 25px; 
+    font-weight: 500;
+}
+
+/* MAIN NAV BAR - Compact height */
+.nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+   background: #00204a;
+    padding: 15px 0; /* Header ki height mazeed kam ki */
+}
+
+.logo-text {
+    /* --- YEH LINES ADD/UPDATE KAREIN --- */
+    display: flex;          /* Icon aur text ko ek line mein lane ke liye */
+    align-items: center;    /* Vertically center karne ke liye */
+    gap: 7px;              /* Icon aur text ke beech space (Thoda bada rakhein) */
+    
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ====== LOGO SECTION (UPDATED) ====== */
+
+
+
+/* --- YEH NAYI CLASS BHI ADD KAREIN (Icon Size control karne ke liye) --- */
+.logo-icon-img {
+    height: 35px;           /* Text ke size ke mutabiq adjust karein */
+    width: auto;            /* Aspect ratio maintain rakhne ke liye */
+}
+
+.logo-text span {
+    font-weight: 300;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 25px; 
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* DIVIDER - Ab ye pure header ke end par hai */
+.header-bottom-line {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Halka sa safed shade */
+    margin-top: 20px; 
+    width: 100%;
+}
+
+.content-section {
+    color: white;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Slider ki main setting */
+.slider-container {
+    width: 100%;
+    height: 80vh; /* Banner ki height */
+    overflow: hidden; /* Extra part chhupane ke liye */
+    position: relative;
+}
+
+.slider-wrapper {
+    width: 100%;
+    height: 100%;
+    transition: transform 1s ease-in-out; /* Slide hone ki animation */
+    display: flex; /* Slides ko ek row mein lane ke liye */
+}
+
+.slide {
+    width: 100%; /* Har slide poori width lega */
+    height: 100%;
+    position: relative;
+    flex-shrink: 0; /* Slides ko shrink hone se rokne ke liye */
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Image ko poore banner par set karne ke liye */
+    filter: brightness(0.6); /* Image ko thoda dark karega taake white text nazar aaye */
+}
+
+/* Text style jo image ke ooper hai */
+.slide-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    width: 80%;
+}
+
+.slide-content .subtitle {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #ffffff; /* White subtitle for visibility */
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Shadow for better visibility */
+}
+
+
+.slide-content h1 {
+    font-family: 'Lato', sans-serif;
+    font-size: 38px;         /* Size normal rakha hai */
+    font-weight: 400;        /* Yeh line font ko patla (light) banayegi */
+    color: #ffffff;
+    text-transform: uppercase;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    letter-spacing: 2px;     /* Alphabets mein thodi space se elegance aati hai */
+}
+
+
+.book-btn {
+    font-family: 'Open Sans', sans-serif;
+    border: none;
+    background: linear-gradient(135deg, #fbd63c 0%, #f0ae0e 100%);
+    color: #1a1a1a;
+    padding: 14px 40px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(251, 214, 60, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    position: relative;
+    transform: translateY(0);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.book-btn:hover {
+    background: linear-gradient(135deg, #f0ae0e 0%, #e0980a 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 28px rgba(251, 214, 60, 0.5), inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+    transform: translateY(-4px);
+}
+
+.book-btn:active {
+    box-shadow: 0 3px 8px rgba(251, 214, 60, 0.4), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+
+
+/* ==============================================
+    (CARDS) CSS
+   
+   =============================================== */
+
+.services-cards {
+    background-color: #f8f9fa; /* Light grey background outside the white cards */
+    padding: 80px 0; /* Cards ke ooper aur neeche professional space */
+}
+
+/* Container for the cards to keep them aligned */
+.container-cards {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center; /* Cards ko center mein lane ke liye */
+    gap: 30px; /* Cards ke darmiyan consistent space */
+    padding: 0 20px;
+}
+
+/* Base style for each individual card */
+.card {
+    background-color: #ffffff;
+    flex: 1; /* Har card barabar space le */
+    max-width: 360px; /* Card ki zyada se zyada chorai */
+    padding: 40px; /* Card ke andar ka space */
+    border-radius: 2px; /* Slight rounded corners */
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Halka shadow image jaisa premium feel ke liye */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Hover par movement ke liye */
+}
+
+/* Hover effect on card */
+.card:hover {
+    transform: translateY(-5px); /* Card thoda upar move karega */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Shadow aur heavy ho jayega */
+}
+
+/* === ICON STYLING (The Yellow Hexagon effect) === */
+.icon-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 30px auto; /* Centered with space below */
+}
+
+/* Create the yellow hexagon-like shape behind the icon */
+.icon-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background-color: #00204a; /* Yellow background shape color */
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); /* Perfect Hexagon shape */
+    z-index: 1;
+}
+
+/* Style for the Font Awesome icon itself */
+.icon-wrapper i {
+    position: relative;
+    z-index: 2; /* Icon yellow shape ke ooper rahe */
+    color: white; /* Dark gray icon color */
+    font-size: 24px;
+}
+
+/* === CARD TITLE STYLING (Geometric/Industrial) === */
+.card-title {
+    font-family: 'Teko', sans-serif; /* Geometric Industrial font */
+    font-size: 24px;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* === CARD DIVIDER STYLING (Halka grey line) === */
+.card-divider {
+    border: 0;
+    border-top: 1px solid #dddddd; /* Thin gray line */
+    width: 60px; /* Small width */
+    margin: 0 auto 20px auto; /* Centered */
+}
+
+/* === CARD TEXT STYLING (Clean description) === */
+.card-text {
+    font-family: 'Open Sans', sans-serif; /* Clean body text */
+    font-size: 14px;
+    color: #555555; /* Medium gray text */
+    line-height: 1.6; /* Spacing between lines for readability */
+    font-weight: 400;
+}
+/* --- 1. Divider ka Default Style (Pehle se mojud hoga) --- */
+.card-divider {
+    border: 0;
+    border-top: 1px solid #dddddd; /* Default Halka Grey Color */
+    width: 60px;
+    margin: 0 auto 20px auto;
+    transition: all 0.4s ease;    /* Transition lazmi hai smooth change ke liye */
+}
+
+/* --- 2. CARD HOVER (Jab mouse card par aaye, to Divider change ho) --- */
+.card:hover .card-divider {
+    border-top: 2px solid #fbd63c; /* Hover par Yellow Color (Ya jo aap chahti hain) */
+    width: 90px;                  /* Line thodi lambi ho jayegi premium look ke liye */
+}
+
+/* --- 3. TEXT SIZE BARA KARNA (Jo aapne pehle kaha tha) --- */
+.card:hover .card-title {
+    transform: scale(1.1);        /* Text bara hoga */
+    transition: transform 0.4s ease;
+}
+
+/* --- 4. TITLE HOVER (Jab mouse specifically Title par ho tab color change ho) --- */
+.card-title:hover {
+    color: #fbd63c;               /* Title ka color sirf text hover par badlega */
+}
+
+
+/* ==============================================
+   ABOUT US SECTION (WITH TABS) CSS
+   Isay style.css file ke sab se end mein paste karein
+   =============================================== */
+
+.about-us-section {
+    background-color: #ffffff;
+    padding-top: 100px;    /* Upar se space barqarar rahegi */
+    padding-bottom: 40px; /* Neeche ki space 100 se kam kar ke 40 kar di */
+}
+
+
+.container-about {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* Space between image and text */
+    align-items: flex-start; /* Align content to the top */
+    padding: 0 20px;
+}
+
+/* === LEFT SIDE: IMAGE WITH FRAME STYLING === */
+.about-image-wrapper {
+    flex: 1; /* Space for the image */
+    max-width: 500px; /* Max width of the image wrapper */
+    position: relative; /* Base for the frame positioning */
+    overflow: hidden; /* Important for scaling image on hover without spilling */
+}
+
+/* The actual image */
+.about-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover; /* Cover the wrapper without stretching */
+    transition: transform 0.5s ease-in-out; /* Smooth scaling animation */
+}
+
+/* The Frame Line (Black line starting at top) */
+.image-frame-border {
+    position: absolute;
+    top: -10px; /* Start a bit above the image */
+    left: -10px; /* Start a bit left of the image */
+    width: 100%;
+    height: 100%;
+    border: 1px solid #1a1a1a; /* Thin black line */
+    z-index: -1; /* Place line behind the image for effect */
+    transition: top 0.5s ease-in-out, left 0.5s ease-in-out, border 0.5s ease-in-out, width 0.5s ease-in-out; /* Smooth transition */
+}
+
+/* HOVER EFFECT ON IMAGE WRAPPER */
+.about-image-wrapper:hover .about-image {
+    transform: scale(1.1); /* Image size increases by 10% on hover */
+}
+
+/* Frame change logic: move down and increase size on hover */
+.about-image-wrapper:hover .image-frame-border {
+    top: 10px; /* Frame moves DOWN to top margin */
+    left: -20px; /* Frame moves LEFT to show more */
+    width: 105%; /* Frame gets bigger to show more of it */
+    border: 1px solid #1a1a1a; /* Reinforce border */
+}
+
+/* === RIGHT SIDE: CONTENT & TABS STYLING === */
+.about-content {
+    flex: 1; /* Space for the text */
+    max-width: 600px; /* Max width of the text content */
+    padding-left: 50px; /* Space from the image */
+    text-align: left; /* Image screenshot is left-aligned text */
+}
+
+/* Section Title (Geometric Teko Font) */
+.section-title {
+    font-family: 'Teko', sans-serif; /* Geometric Industrial font */
+    font-size: 36px;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* === TAB LINKS STYLING === */
+.tab-links {
+    display: flex;
+    justify-content: space-between; /* Space between tabs */
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eeeeee; /* Grey bottom border for the entire tab row */
+}
+
+/* Each Tab Button */
+.tab-btn {
+    font-family: 'Open Sans', sans-serif; /* Clean body text for tabs */
+    background: none;
+    border: none;
+    padding: 15px 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #aaaaaa; /* Gray color for inactive tabs */
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Hover effect for tab buttons */
+.tab-btn:hover {
+    color: #1a1a1a; /* Dark gray color on hover */
+}
+
+/* The line under active tab (Yellow Line) */
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; /* Align with bottom grey border */
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #fbd63c; /* Yellow color */
+}
+
+/* Active tab color */
+.tab-btn.active {
+    color: #1a1a1a; /* Dark gray color for active tab */
+}
+
+/* === TAB CONTENT STYLING === */
+.tab-content {
+    display: none; /* Inactive tabs are hidden by default */
+    font-family: 'Open Sans', sans-serif; /* Clean body text */
+    font-size: 16px;
+    color: #555555; /* Medium gray text */
+    line-height: 1.8; /* Spacing between lines for readability */
+    margin-bottom: 40px;
+}
+
+/* Show the default/active tab */
+.tab-content.default-tab {
+    display: block;
+}
+
+/* === ACTION BUTTONS STYLING === */
+.about-actions {
+    display: flex;
+    gap: 20px; /* Space between buttons */
+}
+
+/* Base button style (Geometric Teko Font) */
+.btn-yellow, .btn-outline {
+    font-family: 'Open Sans', sans-serif; /* Clean sans-serif font */
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 14px 40px;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 25px; /* Rounded corners */
+    transition: all 0.3s ease;
+    border: none;
+    position: relative;
+    transform: translateY(0);
+    letter-spacing: 1px;
+}
+
+/* Solid Blue Button (Header color) */
+.btn-yellow {
+    background: linear-gradient(135deg, #00204a 0%, #003366 100%); /* Header blue gradient */
+    color: #ffffff; /* White text */
+    box-shadow: 0 6px 20px rgba(0, 32, 74, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Outline Button (Header blue border and text) */
+.btn-outline {
+    background-color: transparent; /* No background */
+    color: #00204a; /* Header blue text */
+    border: 2px solid #00204a; /* Header blue border */
+    box-shadow: 0 4px 15px rgba(0, 32, 74, 0.2);
+}
+
+/* Hover effect on buttons */
+.btn-yellow:hover {
+    background: linear-gradient(135deg, #003366 0%, #004d99 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 28px rgba(0, 32, 74, 0.5), inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+    transform: translateY(-4px);
+}
+
+.btn-outline:hover {
+    background-color: #00204a; /* Fill with header blue on hover */
+    color: #ffffff;
+    border: 2px solid #00204a;
+    box-shadow: 0 10px 28px rgba(0, 32, 74, 0.5), inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+    transform: translateY(-4px);
+}
+
+.btn-yellow:active, .btn-outline:active {
+    box-shadow: 0 3px 8px rgba(0, 32, 74, 0.4), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+
+
+.team-section {
+    padding: 100px 0;
+    background-color: #ffffff;
+}
+
+.container-team {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.team-card {
+    background-color: #f8f9fa; /* Halka grey background card ka */
+    flex: 1;
+    text-align: center;
+    padding: 80px 20px 40px 20px; /* Top padding zyada rakhi hai image ke liye */
+    position: relative;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+/* Circular Image placement */
+.member-img {
+    position: absolute;
+    top: -60px; /* Image ko card se bahar nikalne ke liye */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 8px solid #ffffff; /* White border jaisa image mein hai */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.member-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-info h3 {
+    font-family: 'Teko', sans-serif;
+    font-size: 24px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.member-info .role {
+    font-family: 'Open Sans', sans-serif;
+    color: #ffcc00; /* Yellow color for role */
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.member-info .phone {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+/* Hover Effect */
+.team-card:hover {
+    background-color: #eeeeee;
+    transform: translateY(-5px);
+}
+
+
+
+/* 3 reason why love us  */
+
+/* ==============================================
+    FOOTER CSS
+   =============================================== */
+
+/* ── Footer Container ── */
+footer {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+/* ── Curved Top ── */
+.footer-curve {
+  display: block;
+  width: 100%;
+  height: 60px;
+  background: transparent;
+}
+
+/* ── Footer Body ── */
+.footer-body {
+  background: #00204a;
+  color: #ffffff;
+  padding: 40px 0 24px 0;
+  width: 100%;
+}
+
+/* ── Main Grid ── */
+.footer-main {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-bottom: 40px;
+  align-items: start;
+  padding: 0 48px;
+}
+
+/* ── Column Headings ── */
+.footer-col h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+  letter-spacing: 0.03em;
+}
+
+/* ── Links ── */
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col ul li a {
+  font-size: 12.5px;
+  color: #b8cfe8;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-col ul li a:hover {
+  color: #ffffff;
+}
+
+/* ── Social Media Icons ── */
+.social-media-icons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(184, 207, 232, 0.1);
+  color: #b8cfe8;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1px solid #b8cfe8;
+}
+
+.social-link:hover {
+  background-color: #b8cfe8;
+  color: #00204a;
+  transform: scale(1.1);
+}
+
+.social-link i {
+  font-size: 14px;
+}
+
+/* ── Divider ── */
+.footer-divider {
+  border: none;
+  border-top: 0.5px solid #1e3d60;
+  margin: 0 48px 18px 48px;
+  width: auto;
+}
+
+/* ── Bottom Bar ── */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 48px;
+}
+
+.footer-bottom .copy {
+  font-size: 11.5px;
+  color: #6a8aaa;
+}
+
+.footer-bottom .bottom-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-bottom .bottom-links a {
+  font-size: 11.5px;
+  color: #6a8aaa;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-bottom .bottom-links a:hover {
+  color: #ffffff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 24px;
+  }
+  .footer-divider {
+    margin: 0 24px 18px 24px;
+  }
+  .footer-bottom {
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-body { padding: 32px 0 20px 0; }
+  .footer-main {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+  .footer-divider {
+    margin: 0 20px 18px 20px;
+  }
+  .footer-bottom {
+    padding: 0 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}

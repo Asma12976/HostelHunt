@@ -1,0 +1,1171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Open Sans', sans-serif;
+}
+
+body {
+   background: #e9eef5; 
+    height: 2000px; 
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* TOP BAR - Compact height */
+
+
+.top-bar {
+    background: #00204a; /* Blue theme color */
+    color: #ffffff;
+    
+    /* 1. Margin ko 0 kar dein */
+    margin-top: 0; 
+    
+    /* 2. Padding-top ko barha dein (Jitni ooper space chahiye) */
+    padding-top: 10px; 
+    
+    /* 3. Neeche ki padding jaisi pehle thi */
+    padding-bottom: 10px; 
+}
+
+.top-left {
+    display: flex;
+    align-items: center;
+}
+
+/* Social Icons ke beech barabar space */
+.social-icons a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-right: 25px; /* f, in, g+ ke beech space */
+}
+
+.social-icons a:last-child {
+    margin-right: 0;
+}
+
+.v-divider {
+    margin: 0 15px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.email {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* Login & Sign Up spacing */
+.top-right .auth-btn {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-left: 25px; 
+    font-weight: 500;
+}
+
+/* MAIN NAV BAR - Compact height */
+.nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+   background: #00204a;
+    padding: 15px 0; /* Header ki height mazeed kam ki */
+}
+
+.logo-text {
+    /* --- YEH LINES ADD/UPDATE KAREIN --- */
+    display: flex;          /* Icon aur text ko ek line mein lane ke liye */
+    align-items: center;    /* Vertically center karne ke liye */
+    gap: 7px;              /* Icon aur text ke beech space (Thoda bada rakhein) */
+    
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ====== LOGO SECTION (UPDATED) ====== */
+
+
+
+/* --- YEH NAYI CLASS BHI ADD KAREIN (Icon Size control karne ke liye) --- */
+.logo-icon-img {
+    height: 35px;           /* Text ke size ke mutabiq adjust karein */
+    width: auto;            /* Aspect ratio maintain rakhne ke liye */
+}
+
+.logo-text span {
+    font-weight: 300;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 25px; 
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* DIVIDER - Ab ye pure header ke end par hai */
+.header-bottom-line {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Halka sa safed shade */
+    margin-top: 20px; 
+    width: 100%;
+}
+
+/* Hero Container - Iski height fixed rakhein */
+.about-hero {
+    position: relative;
+    width: 100%;
+    height: 450px; /* Aap height kam ya zyada kar sakti hain */
+    background: #000; /* Backup color */
+    overflow: hidden;
+}
+
+/* Image ko poore section mein phelane ke liye */
+.hero-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Image stretch nahi hogi */
+    z-index: 1;
+}
+
+/* Overlay layer jo image ke upar text dikhaye gi */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 32, 74, 0.40); /* Dark blue shade jaisa image mein tha */
+    z-index: 2; /* Yeh image se upar rahega */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+/* Text Styling */
+.hero-content {
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-family: 'Teko', sans-serif;
+    font-size: 60px;
+    margin: 10px 0;
+    text-transform: uppercase;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.breadcrumb {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.breadcrumb a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.breadcrumb a.active {
+    color: #fff;
+    font-weight: bold;
+}
+
+.breadcrumb span {
+    margin: 0 10px;
+}
+
+
+
+
+
+
+.services-cards {
+    background-color: #f8f9fa;
+    padding: 50px 0 50px 0; /* Bottom ko 80px se kam karke 30px kiya */
+}
+
+/* Container for the cards to keep them aligned */
+.container-cards {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center; /* Cards ko center mein lane ke liye */
+    gap: 30px; /* Cards ke darmiyan consistent space */
+    padding: 0 20px;
+}
+
+/* Base style for each individual card */
+.card {
+    background-color: #ffffff;
+    flex: 1; /* Har card barabar space le */
+    max-width: 360px; /* Card ki zyada se zyada chorai */
+    padding: 40px; /* Card ke andar ka space */
+    border-radius: 2px; /* Slight rounded corners */
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Halka shadow image jaisa premium feel ke liye */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Hover par movement ke liye */
+}
+
+/* Hover effect on card */
+.card:hover {
+    transform: translateY(-5px); /* Card thoda upar move karega */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Shadow aur heavy ho jayega */
+}
+
+/* === ICON STYLING (The Yellow Hexagon effect) === */
+.icon-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 30px auto; /* Centered with space below */
+}
+
+/* Create the yellow hexagon-like shape behind the icon */
+.icon-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background-color: #00204a; /* Yellow background shape color */
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); /* Perfect Hexagon shape */
+    z-index: 1;
+}
+
+/* Style for the Font Awesome icon itself */
+.icon-wrapper i {
+    position: relative;
+    z-index: 2; /* Icon yellow shape ke ooper rahe */
+    color: white; /* Dark gray icon color */
+    font-size: 24px;
+}
+
+/* === CARD TITLE STYLING (Geometric/Industrial) === */
+.card-title {
+    font-family: 'Teko', sans-serif; /* Geometric Industrial font */
+    font-size: 24px;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* === CARD DIVIDER STYLING (Halka grey line) === */
+.card-divider {
+    border: 0;
+    border-top: 1px solid #dddddd; /* Thin gray line */
+    width: 60px; /* Small width */
+    margin: 0 auto 20px auto; /* Centered */
+}
+
+/* === CARD TEXT STYLING (Clean description) === */
+.card-text {
+    font-family: 'Open Sans', sans-serif; /* Clean body text */
+    font-size: 14px;
+    color: #555555; /* Medium gray text */
+    line-height: 1.6; /* Spacing between lines for readability */
+    font-weight: 400;
+}
+/* --- 1. Divider ka Default Style (Pehle se mojud hoga) --- */
+.card-divider {
+    border: 0;
+    border-top: 1px solid #dddddd; /* Default Halka Grey Color */
+    width: 60px;
+    margin: 0 auto 20px auto;
+    transition: all 0.4s ease;    /* Transition lazmi hai smooth change ke liye */
+}
+
+/* --- 2. CARD HOVER (Jab mouse card par aaye, to Divider change ho) --- */
+.card:hover .card-divider {
+    border-top: 2px solid #fbd63c; /* Hover par Yellow Color (Ya jo aap chahti hain) */
+    width: 90px;                  /* Line thodi lambi ho jayegi premium look ke liye */
+}
+
+/* --- 3. TEXT SIZE BARA KARNA (Jo aapne pehle kaha tha) --- */
+.card:hover .card-title {
+    transform: scale(1.1);        /* Text bara hoga */
+    transition: transform 0.4s ease;
+}
+
+/* --- 4. TITLE HOVER (Jab mouse specifically Title par ho tab color change ho) --- */
+.card-title:hover {
+    color: #fbd63c;               /* Title ka color sirf text hover par badlega */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   NEW MODERN CONTACT FORM STYLING
+   ========================================= */
+.contact-wrapper {
+    padding: 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-container {
+    display: flex;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Left Blue Panel */
+.contact-info-panel {
+    flex: 0.4;
+    background: #00204a;
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.contact-info-panel h2 {
+    font-family: 'Teko', sans-serif;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.info-item {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.info-item i {
+    font-size: 20px;
+    color: #fbd63c;
+}
+
+.side-panel-img {
+    width: 100%;
+    margin-top: 30px;
+    border-radius: 10px;
+    opacity: 0.7;
+}
+
+/* Form Side */
+.contact-form-side {
+    flex: 0.6;
+    padding: 50px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.input-box {
+    margin-bottom: 25px;
+    flex: 1;
+}
+
+.input-box label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #00204a;
+}
+
+.input-box input, .input-box textarea {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-bottom: 2px solid #edf2f7;
+    outline: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.input-box input:focus, .input-box textarea:focus {
+    border-bottom-color: #00204a;
+}
+
+.input-box textarea {
+    height: 100px;
+    resize: none;
+}
+
+.submit-btn {
+    background: #00204a;
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+    background: #fbd63c;
+    color: #00204a;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .contact-container { flex-direction: column; }
+    .form-row { flex-direction: column; gap: 0; }
+    .container-cards { flex-direction: column; align-items: center; }
+}
+
+
+
+
+/* =========================================
+   CONTACT FORM SECTION
+   ========================================= */
+
+.contact-section {
+    background: #e9eef5;
+    padding: 0px 0px 20px 0px; /* Ooper 30px, neeche 80px rahega */
+}
+
+.contact-wrapper {
+    max-width: 100%; /* max-width hatao */
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Section Header */
+.contact-header {
+    text-align: center;
+    margin-bottom: 50px;
+    margin-top: -30px; /* Yeh add karein - negative margin se upar jayega */
+}
+
+.contact-tagline {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fbd63c;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.contact-title {
+    font-family: 'Teko', sans-serif;
+    font-size: 42px;
+    color: #00204a;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.title-underline {
+    width: 55px;
+    height: 3px;
+    background: #fbd63c;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* Main Container */
+.contact-container {
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 32, 74, 0.15);
+    max-width: 100%; /* Yeh add karein */
+    margin: 0 auto;
+}
+
+/* ---- LEFT PANEL ---- */
+.contact-info-panel {
+    flex: 0 0 320px;
+    background: #00204a;
+    padding: 45px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.contact-info-panel h3 {
+    font-family: 'Teko', sans-serif;
+    font-size: 32px;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.panel-desc {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.7;
+}
+
+.info-items {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.info-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(251, 214, 60, 0.12);
+    border: 1px solid rgba(251, 214, 60, 0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.info-icon i {
+    color: #fbd63c;
+    font-size: 15px;
+}
+
+.info-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.info-value {
+    display: block;
+    font-size: 13px;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+.panel-socials {
+    display: flex;
+    gap: 10px;
+}
+
+.panel-socials a {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.panel-socials a:hover {
+    background: #fbd63c;
+    border-color: #fbd63c;
+    color: #00204a;
+}
+
+/* ---- RIGHT FORM PANEL ---- */
+.contact-form-side {
+    flex: 1;
+    background: #ffffff;
+    padding: 45px 50px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.input-group {
+    flex: 1;
+    margin-bottom: 22px;
+}
+
+.input-group.full-width {
+    width: 100%;
+}
+
+.input-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #00204a;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+/* Field Wrapper with Icon */
+.field-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.field-icon {
+    position: absolute;
+    left: 14px;
+    color: #aab4c4;
+    font-size: 14px;
+    transition: color 0.3s ease;
+    z-index: 1;
+}
+
+.textarea-icon {
+    top: 14px;
+    align-self: flex-start;
+}
+
+.field-wrapper input,
+.field-wrapper textarea {
+    width: 100%;
+    padding: 12px 14px 12px 40px;
+    background: #f5f7fb;
+    border: 1.5px solid #e4e9f0;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1a1a2e;
+    font-family: 'Open Sans', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.field-wrapper input::placeholder,
+.field-wrapper textarea::placeholder {
+    color: #b0bac9;
+    font-size: 13px;
+}
+
+.field-wrapper input:focus,
+.field-wrapper textarea:focus {
+    border-color: #00204a;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 32, 74, 0.07);
+}
+
+/* Change icon color on focus */
+.field-wrapper:focus-within .field-icon {
+    color: #fbd63c;
+}
+
+.field-wrapper textarea {
+    height: 120px;
+    resize: none;
+    padding-top: 12px;
+}
+
+/* Submit Button */
+.form-submit-btn {
+    align-self: flex-start;
+    background: #00204a;
+    color: #ffffff;
+    padding: 14px 38px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.form-submit-btn:hover {
+    background: #fbd63c;
+    color: #00204a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(251, 214, 60, 0.3);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 850px) {
+    .contact-container {
+        flex-direction: column;
+    }
+
+    .contact-info-panel {
+        flex: unset;
+        padding: 35px 25px;
+    }
+
+    .contact-form-side {
+        padding: 35px 25px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+
+
+
+
+
+
+
+/* Error Message */
+.error-msg {
+    display: block;
+    color: #e24b4a;
+    font-size: 11px;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+/* Success Message */
+.success-msg {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.success-msg i {
+    font-size: 60px;
+    color: #fbd63c;
+    margin-bottom: 15px;
+}
+
+.success-msg h3 {
+    font-family: 'Teko', sans-serif;
+    font-size: 32px;
+    color: #00204a;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.success-msg p {
+    font-size: 15px;
+    color: #555;
+}
+
+
+/* Success Popup */
+.success-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 50px 40px;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.popup-box i {
+    font-size: 60px;
+    color: #fbd63c;
+    margin-bottom: 20px;
+}
+
+.popup-box h3 {
+    font-family: 'Teko', sans-serif;
+    font-size: 32px;
+    color: #00204a;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.popup-box p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.popup-ok-btn {
+    background: #00204a;
+    color: #ffffff;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Open Sans', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.popup-ok-btn:hover {
+    background: #fbd63c;
+    color: #00204a;
+}
+
+
+
+
+/* NEWSLETTER SECTION */
+.newsletter-section {
+    background: #00204a;
+    padding: 70px 40px;
+    margin-top: -10px; /* Yeh add karein */
+}
+
+.newsletter-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.newsletter-left {
+    flex: 1;
+}
+
+.newsletter-tagline {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fbd63c;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.newsletter-title {
+    font-family: 'Teko', sans-serif;
+    font-size: 38px;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.newsletter-desc {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.7;
+    max-width: 400px;
+}
+
+.newsletter-right {
+    flex: 1;
+}
+
+.newsletter-input-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 5px 5px 5px 15px;
+    transition: all 0.3s ease;
+}
+
+.newsletter-input-wrapper:focus-within {
+    border-color: #fbd63c;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.newsletter-icon {
+    color: #fbd63c;
+    font-size: 15px;
+    margin-right: 10px;
+}
+
+.newsletter-input-wrapper input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: 'Open Sans', sans-serif;
+    padding: 10px 0;
+}
+
+.newsletter-input-wrapper input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.newsletter-input-wrapper button {
+    background: #fbd63c;
+    color: #00204a;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Open Sans', sans-serif;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.newsletter-input-wrapper button:hover {
+    background: #ffffff;
+    color: #00204a;
+}
+
+.newsletter-error {
+    display: block;
+    color: #ff6b6b;
+    font-size: 12px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.newsletter-privacy {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.newsletter-privacy i {
+    color: #fbd63c;
+    font-size: 11px;
+}
+
+@media (max-width: 850px) {
+    .newsletter-wrapper {
+        flex-direction: column;
+    }
+}
+
+
+
+
+/* ==============================================
+    FOOTER CSS
+   =============================================== */
+
+/* ── Curved Top ── */
+.footer-curve {
+  display: block;
+  width: 100%;
+  height: 60px;
+  background: transparent;
+}
+
+/* ── Footer Body ── */
+.footer-body {
+  background: #00204a;
+  color: #ffffff;
+  padding: 40px 48px 24px;
+}
+
+/* ── Main Grid ── */
+.footer-main {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-bottom: 40px;
+  align-items: start;
+}
+
+/* ── Column Headings ── */
+.footer-col h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+  letter-spacing: 0.03em;
+}
+
+/* ── Links ── */
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col ul li a {
+  font-size: 12.5px;
+  color: #b8cfe8;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-col ul li a:hover {
+  color: #ffffff;
+}
+
+/* ── Social Media Icons ── */
+.social-media-icons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(184, 207, 232, 0.1);
+  color: #b8cfe8;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1px solid #b8cfe8;
+}
+
+.social-link:hover {
+  background-color: #b8cfe8;
+  color: #00204a;
+  transform: scale(1.1);
+}
+
+.social-link i {
+  font-size: 14px;
+}
+
+/* ── Divider ── */
+.footer-divider {
+  border: none;
+  border-top: 0.5px solid #1e3d60;
+  margin-bottom: 18px;
+}
+
+/* ── Bottom Bar ── */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-bottom .copy {
+  font-size: 11.5px;
+  color: #6a8aaa;
+}
+
+.footer-bottom .bottom-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-bottom .bottom-links a {
+  font-size: 11.5px;
+  color: #6a8aaa;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-bottom .bottom-links a:hover {
+  color: #ffffff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-body { padding: 32px 20px 20px; }
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+    .footer-heading {
+        font-size: 13px;
+    }
+
+    .footer-links {
+        align-items: center;
+    }
+
+    .footer-policies {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .footer-policies span {
+        display: none;
+    }
+}
+
+
